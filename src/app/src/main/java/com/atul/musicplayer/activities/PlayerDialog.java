@@ -1,6 +1,10 @@
 package com.atul.musicplayer.activities;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -8,6 +12,9 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 
 import com.atul.musicplayer.R;
 import com.atul.musicplayer.helper.MusicLibraryHelper;
@@ -18,6 +25,10 @@ import com.atul.musicplayer.player.PlayerListener;
 import com.atul.musicplayer.player.PlayerManager;
 import com.atul.musicplayer.player.PlayerQueue;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import java.util.Locale;
@@ -119,10 +130,29 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
         songAlbum.setText(String.format(Locale.getDefault(), "%s • %s",
                 music.artist, music.album));
 
+        int base = ContextCompat.getColor(getContext(), R.color.windowBackground);
+        View root = findViewById(R.id.root_layout);
+        if (root != null) root.setBackgroundColor(base);
         Glide.with(getContext().getApplicationContext())
                 .load(music.albumArt)
+                .disallowHardwareConfig()
                 .placeholder(R.drawable.ic_album_art)
-                .into(albumArt);
+                .listener(new RequestListener<Drawable>() {
+                    @Override public boolean onLoadFailed(@Nullable GlideException error, Object model,
+                                                           Target<Drawable> target, boolean first) { return false; }
+                    @Override public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target,
+                                                             DataSource source, boolean first) {
+                        if (root != null && resource instanceof BitmapDrawable) {
+                            Bitmap bmp = ((BitmapDrawable) resource).getBitmap();
+                            if (bmp != null && !bmp.isRecycled() && bmp.getWidth() > 0 && bmp.getHeight() > 0) {
+                                int sample = bmp.getPixel(bmp.getWidth() / 2, bmp.getHeight() / 2);
+                                int tone = ColorUtils.blendARGB(base, sample, .16f);
+                                root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{tone, base}));
+                            }
+                        }
+                        return false;
+                    }
+                }).into(albumArt);
 
         int icon = playerManager.isPlaying() ? R.drawable.ic_controls_pause : R.drawable.ic_controls_play;
         playPauseControl.setImageResource(icon);

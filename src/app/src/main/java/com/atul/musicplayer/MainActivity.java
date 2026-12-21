@@ -107,6 +107,7 @@ public class MainActivity extends AppCompatActivity
         play_pause.setOnClickListener(this);
         playerLayout.setOnClickListener(this);
         queue.setOnClickListener(this);
+        findViewById(R.id.mini_next).setOnClickListener(this);
     }
 
     private void setPlayerView() {
@@ -285,10 +286,13 @@ public class MainActivity extends AppCompatActivity
     @Override
     public void onClick(View v) {
         int id = v.getId();
-        if (id == R.id.control_play_pause || id == R.id.control_queue) Motion.pulse(v);
+        if (id == R.id.control_play_pause || id == R.id.control_queue || id == R.id.mini_next) Motion.pulse(v);
 
         if (id == R.id.control_play_pause)
             playerManager.playPause();
+
+        else if (id == R.id.mini_next)
+            playerManager.playNext();
 
         else if (id == R.id.control_queue)
             setUpQueueDialogHeadless();

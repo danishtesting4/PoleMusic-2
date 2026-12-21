@@ -20,12 +20,14 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.atul.musicplayer.MainActivity;
 import com.atul.musicplayer.R;
 import com.atul.musicplayer.helper.Motion;
 import com.atul.musicplayer.helper.SavedOnline;
 import com.atul.musicplayer.model.Music;
+import com.atul.musicplayer.viewmodel.MainViewModel;
 import com.bumptech.glide.Glide;
 import com.google.android.material.card.MaterialCardView;
 
@@ -41,6 +43,9 @@ public class ListenNowFragment extends Fragment {
     private LinearLayout quick;
     private View quickScroll, discover;
     private TextView quickHint;
+    private LinearLayout speed;
+    private View speedSection;
+    private final List<Music> localTracks = new ArrayList<>();
 
     private int dp(int n) { return (int) (n * getResources().getDisplayMetrics().density + .5f); }
 
@@ -49,6 +54,7 @@ public class ListenNowFragment extends Fragment {
         root.findViewById(R.id.home_settings).setOnClickListener(v -> ((MainActivity) requireActivity()).openLibrarySection(5));
         quick = root.findViewById(R.id.home_quick); quickScroll = root.findViewById(R.id.home_quick_scroll);
         quickHint = root.findViewById(R.id.home_quick_hint); discover = root.findViewById(R.id.home_discover);
+        speed = root.findViewById(R.id.home_speed); speedSection = root.findViewById(R.id.home_speed_section);
         root.findViewById(R.id.home_discover).setOnClickListener(v -> ((MainActivity) requireActivity()).openOnlineMusic(""));
         LinearLayout moods = root.findViewById(R.id.home_moods);
         String[] names = {"Chill", "Focus", "Pop", "Indie", "Workout"};
@@ -63,6 +69,10 @@ public class ListenNowFragment extends Fragment {
         play.setOnClickListener(v -> {
             List<Music> tracks = SavedOnline.get(requireContext());
             if (!tracks.isEmpty()) ((MainActivity) requireActivity()).playQueue(tracks, false);
+        });
+        new ViewModelProvider(requireActivity()).get(MainViewModel.class).getSongsList().observe(getViewLifecycleOwner(), songs -> {
+            localTracks.clear(); if (songs != null) localTracks.addAll(songs);
+            refreshSaved();
         });
         Motion.reveal(root.findViewById(R.id.home_discover));
         return root;
@@ -102,7 +112,10 @@ public class ListenNowFragment extends Fragment {
         if (saved == null || !isAdded()) return;
         saved.removeAllViews();
         List<Music> tracks = SavedOnline.get(requireContext());
-        renderQuickPicks(tracks);
+        List<Music> picks = new ArrayList<>(tracks);
+        picks.addAll(localTracks);
+        renderQuickPicks(picks);
+        renderSpeedDial();
         hint.setText(tracks.isEmpty() ? getString(R.string.home_saved_empty)
                 : getResources().getQuantityString(R.plurals.home_saved_count, tracks.size(), tracks.size()));
         play.setVisibility(tracks.isEmpty() ? View.GONE : View.VISIBLE);
@@ -137,7 +150,7 @@ public class ListenNowFragment extends Fragment {
         quick.removeAllViews();
         quickScroll.setVisibility(tracks.isEmpty() ? View.GONE : View.VISIBLE);
         discover.setVisibility(tracks.isEmpty() ? View.VISIBLE : View.GONE);
-        quickHint.setText(tracks.isEmpty() ? "Save online songs to see them here." : getString(R.string.quick_picks_hint));
+        quickHint.setText(tracks.isEmpty() ? "Add music to your device or save an online song to see it here." : getString(R.string.quick_picks_hint));
         for (int i = 0; i < Math.min(tracks.size(), 10); i++) {
             int index = i; Music song = tracks.get(i);
             MaterialCardView card = new MaterialCardView(requireContext());
@@ -150,16 +163,41 @@ public class ListenNowFragment extends Fragment {
             View shade = new View(requireContext());
             shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x11000000, 0xee000000}));
             frame.addView(shade, new FrameLayout.LayoutParams(-1, -1));
-            LinearLayout label = new LinearLayout(requireContext()); label.setOrientation(LinearLayout.VERTICAL); label.setPadding(dp(16), 0, dp(16), dp(16));
+            LinearLayout label = new LinearLayout(requireContext()); label.setOrientation(LinearLayout.VERTICAL); label.setPadding(dp(18), 0, dp(70), dp(19));
             TextView title = new TextView(requireContext()); title.setText(song.title); title.setTextColor(Color.WHITE); title.setTextSize(18); title.setTypeface(Typeface.DEFAULT, Typeface.BOLD); title.setMaxLines(2); title.setEllipsize(TextUtils.TruncateAt.END);
             TextView artist = new TextView(requireContext()); artist.setText(song.artist); artist.setTextColor(0xffeeeeee); artist.setTextSize(13); artist.setSingleLine(true);
             label.addView(title); label.addView(artist);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM); frame.addView(label, lp);
+            ImageView playMark = new ImageView(requireContext());
+            playMark.setImageResource(R.drawable.ic_controls_play); playMark.setColorFilter(Color.WHITE); playMark.setPadding(dp(14), dp(14), dp(14), dp(14));
+            GradientDrawable circle = new GradientDrawable(); circle.setShape(GradientDrawable.OVAL); circle.setColor(0xffd04d61); playMark.setBackground(circle);
+            FrameLayout.LayoutParams playParams = new FrameLayout.LayoutParams(dp(48), dp(48), Gravity.BOTTOM | Gravity.END); playParams.setMargins(0, 0, dp(14), dp(16)); frame.addView(playMark, playParams);
             card.addView(frame, new ViewGroup.LayoutParams(-1, -1));
             card.setOnClickListener(v -> ((MainActivity) requireActivity()).playQueue(new ArrayList<>(tracks.subList(index, tracks.size())), false));
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(230), dp(240)); params.setMarginEnd(dp(10)); quick.addView(card, params);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(Math.min(dp(300), Math.max(dp(220), getResources().getDisplayMetrics().widthPixels - dp(72))), dp(280)); params.setMarginEnd(dp(10)); quick.addView(card, params);
         }
     }
 
-    @Override public void onDestroyView() { saved = null; hint = null; play = null; quick = null; quickScroll = null; discover = null; quickHint = null; super.onDestroyView(); }
+    private void renderSpeedDial() {
+        if (speed == null) return;
+        speed.removeAllViews(); speedSection.setVisibility(localTracks.isEmpty() ? View.GONE : View.VISIBLE);
+        List<Music> queue = new ArrayList<>(localTracks);
+        for (int i = 0; i < Math.min(queue.size(), 12); i++) {
+            int index = i; Music song = queue.get(i);
+            LinearLayout item = new LinearLayout(requireContext()); item.setOrientation(LinearLayout.VERTICAL); item.setClickable(true); item.setFocusable(true);
+            item.setContentDescription("Play " + song.title);
+            MaterialCardView card = new MaterialCardView(requireContext()); card.setRadius(dp(16)); card.setCardElevation(0); card.setStrokeWidth(0);
+            ImageView image = new ImageView(requireContext()); image.setScaleType(ImageView.ScaleType.CENTER_CROP); image.setContentDescription(null);
+            card.addView(image, new ViewGroup.LayoutParams(-1, -1)); item.addView(card, new LinearLayout.LayoutParams(dp(118), dp(118)));
+            Glide.with(this).load(song.albumArt).placeholder(R.drawable.ic_album_art).error(R.drawable.ic_album_art).into(image);
+            TextView title = new TextView(requireContext()); title.setText(song.title); title.setTextColor(ContextCompat.getColor(requireContext(), R.color.colorTextHigh));
+            title.setTextSize(14); title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL)); title.setSingleLine(true); title.setEllipsize(TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(-1, -2); textParams.topMargin = dp(8); item.addView(title, textParams);
+            TextView artist = new TextView(requireContext()); artist.setText(song.artist); artist.setTextSize(12); artist.setTextColor(ContextCompat.getColor(requireContext(), R.color.colorTextLow)); artist.setSingleLine(true); artist.setEllipsize(TextUtils.TruncateAt.END); item.addView(artist);
+            item.setOnClickListener(v -> ((MainActivity) requireActivity()).playQueue(new ArrayList<>(queue.subList(index, queue.size())), false));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(118), -2); params.setMarginEnd(dp(12)); speed.addView(item, params);
+        }
+    }
+
+    @Override public void onDestroyView() { saved = null; hint = null; play = null; quick = null; quickScroll = null; discover = null; quickHint = null; speed = null; speedSection = null; super.onDestroyView(); }
 }

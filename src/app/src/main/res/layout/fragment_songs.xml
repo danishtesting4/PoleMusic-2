@@ -10,7 +10,7 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/search_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
+        android:layout_height="64dp"
         android:paddingStart="8dp"
         android:paddingEnd="8dp"
         app:collapseIcon="@drawable/ic_close"
@@ -60,7 +60,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
             <TextView
@@ -76,12 +76,13 @@
                 android:id="@+id/open_playlists"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
-                android:background="?selectableItemBackground"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/search_surface"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:text="@string/local_playlists"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp" />
@@ -89,12 +90,12 @@
                 android:id="@+id/open_online"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
-                android:background="?selectableItemBackground"
+                android:background="@drawable/search_surface"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
-                android:paddingStart="10dp"
-                android:paddingEnd="2dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:text="@string/online_short"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp" />

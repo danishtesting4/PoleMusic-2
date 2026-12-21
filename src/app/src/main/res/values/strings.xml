@@ -114,5 +114,7 @@
     <string name="tab_home">Home</string>
     <string name="open_settings">Open settings</string>
     <string name="quick_picks">Quick picks</string>
-    <string name="quick_picks_hint">From your saved online songs</string>
+    <string name="quick_picks_hint">From your library and saved songs</string>
+    <string name="home_speed_dial">Your music</string>
+    <string name="home_speed_description">Pick up a song from your device.</string>
 </resources>

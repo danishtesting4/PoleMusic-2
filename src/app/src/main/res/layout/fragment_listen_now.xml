@@ -27,7 +27,7 @@
             <LinearLayout android:id="@+id/home_quick" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
         </HorizontalScrollView>
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/home_discover" android:layout_width="match_parent" android:layout_height="240dp"
+            android:id="@+id/home_discover" android:layout_width="match_parent" android:layout_height="280dp"
             android:layout_marginTop="14dp" android:clickable="true" android:focusable="true"
             android:contentDescription="@string/home_discover_accessibility"
             app:cardBackgroundColor="#391323" app:cardCornerRadius="24dp" app:cardElevation="0dp"
@@ -52,6 +52,13 @@
             </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <LinearLayout android:id="@+id/home_speed_section" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:text="@string/home_speed_dial" android:textColor="@color/colorTextHigh" android:textSize="24sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/home_speed_description" android:textColor="@color/colorTextLow" android:textSize="14sp" />
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:scrollbars="none">
+                <LinearLayout android:id="@+id/home_speed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+            </HorizontalScrollView>
+        </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="29dp" android:orientation="vertical">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"

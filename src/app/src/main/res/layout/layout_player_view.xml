@@ -72,10 +72,19 @@
                 android:id="@+id/control_play_pause"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/player_play_surface"
                 android:contentDescription="@string/play_pause"
                 android:padding="10dp"
                 app:srcCompat="@drawable/ic_controls_play"
+                app:tint="@color/colorTextHigh" />
+            <ImageButton
+                android:id="@+id/mini_next"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/next_track"
+                android:padding="12dp"
+                app:srcCompat="@drawable/ic_controls_next"
                 app:tint="@color/colorTextHigh" />
             <ImageButton
                 android:id="@+id/control_queue"
