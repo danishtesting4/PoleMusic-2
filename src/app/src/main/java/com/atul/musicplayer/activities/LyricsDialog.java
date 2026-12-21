@@ -13,6 +13,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import com.atul.musicplayer.model.Music;
+import com.atul.musicplayer.R;
 import com.atul.musicplayer.helper.Motion;
 import com.atul.musicplayer.player.PlayerManager;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -54,6 +55,7 @@ public class LyricsDialog extends BottomSheetDialog {
         this.player = player;
         this.song = player.getCurrentMusic();
         scroll = new ScrollView(context);
+        scroll.setBackgroundColor(androidx.core.content.ContextCompat.getColor(context, R.color.windowBackground));
         content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         int pad = dp(24);
@@ -69,6 +71,7 @@ public class LyricsDialog extends BottomSheetDialog {
     private int dp(int value) { return (int) (value * getContext().getResources().getDisplayMetrics().density + .5f); }
     private TextView message(String text, int size) {
         TextView view = new TextView(getContext());
+        view.setTextColor(androidx.core.content.ContextCompat.getColor(getContext(), R.color.colorTextHigh));
         view.setText(text); view.setTextSize(size); view.setPadding(0, dp(10), 0, dp(10));
         content.addView(view);
         return view;
@@ -112,8 +115,11 @@ public class LyricsDialog extends BottomSheetDialog {
 
     private void showLyrics(String lrc, String plain, String error) {
         content.removeAllViews();
-        TextView title = message(song.title, 24); title.setTypeface(null, Typeface.BOLD);
-        message(song.artist + " · Lyrics by LRCLIB", 14);
+        TextView heading = message(getContext().getString(R.string.lyrics_heading), 28); heading.setTypeface(null, Typeface.BOLD);
+        TextView title = message(song.title + " · " + song.artist, 14);
+        title.setTextColor(androidx.core.content.ContextCompat.getColor(getContext(), R.color.colorTextLow));
+        TextView credit = message("Lyrics by LRCLIB", 12);
+        credit.setTextColor(androidx.core.content.ContextCompat.getColor(getContext(), R.color.colorTextLow));
         if (error != null) { message(error, 16); return; }
         if (lrc != null && !lrc.isEmpty()) {
             for (String raw : lrc.split("\\r?\\n")) {
@@ -134,7 +140,8 @@ public class LyricsDialog extends BottomSheetDialog {
         }
         message("Line synced · tap a line to seek", 13);
         for (Line line : lines) {
-            line.view = message(line.text, 22);
+            line.view = message(line.text, 26);
+            line.view.setTypeface(null, Typeface.BOLD);
             line.view.setAlpha(.45f);
             line.view.setOnClickListener(v -> player.seekTo(line.timeMs));
         }
@@ -150,7 +157,7 @@ public class LyricsDialog extends BottomSheetDialog {
             int index = -1;
             for (int i = 0; i < lines.size() && lines.get(i).timeMs <= position; i++) index = i;
             if (index != active) {
-                if (active >= 0) { Motion.fadeTo(lines.get(active).view, .45f); lines.get(active).view.setTypeface(null, Typeface.NORMAL); }
+                if (active >= 0) { Motion.fadeTo(lines.get(active).view, .45f); lines.get(active).view.setTypeface(null, Typeface.BOLD); }
                 active = index;
                 if (active >= 0) {
                     View view = lines.get(active).view;

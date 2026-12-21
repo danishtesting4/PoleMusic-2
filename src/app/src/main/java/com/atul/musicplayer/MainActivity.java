@@ -135,7 +135,7 @@ public class MainActivity extends AppCompatActivity
         TabLayout tabs = findViewById(R.id.tabs);
         tabs.setupWithViewPager(viewPager);
 
-        int[] labels = {R.string.tab_songs, R.string.tab_artists, R.string.tab_albums, R.string.tab_settings};
+        int[] labels = {R.string.tab_library, R.string.tab_artists, R.string.tab_albums, R.string.tab_search, R.string.tab_settings};
         for (int i = 0; i < tabs.getTabCount(); i++) {
             TabLayout.Tab tab = tabs.getTabAt(i);
             if (tab != null) {

@@ -6,14 +6,14 @@ This fork keeps the original Android local-music player and adds an initial set 
 - Create, play, and delete local playlists. Long-press a song to add it; open **Playlists** from the Songs screen overflow menu to play or remove tracks. Playlists use MediaStore IDs; if Android rebuilds the media library, entries may no longer resolve.
 - Open the current local song’s lyrics from the player. LRCLIB provides line timestamps when available; tap a line to seek. Plain lyrics are shown without synchronization. Syllable-level sync is **not implemented**.
 - **Online music** in the Songs overflow menu searches songs and artist channels directly via NewPipe Extractor. Choose a song to play in the native player or add it to the queue. A separate server is not required. The older external YouTube Music shortcut remains.
-- Refreshed library and player layouts, with subtle navigation, player-control, mini-player and lyric transitions. Custom motion is disabled when Android animations are turned off.
+- Apple Music–inspired styling across the library, artists, albums, search, online discovery, settings, queue, lyrics and player, with a red default accent and quick Play/Shuffle controls. A dedicated Search tab filters local songs by title, artist or album and can launch online search. Subtle custom transitions respect Android’s animation setting.
 - Fixes to local library updates, queue ownership, media cursor handling, and the player’s initial time display.
 
 ## Build and status
 
 Open `src/` in Android Studio with JDK 17, Android SDK Platform 35 and the matching Android build tools, then run the `app` configuration. Or from `src/`, run `./gradlew :app:assembleDebug`. Debug builds use the normal Android debug signing key; the original developer’s machine-specific keystore path has been removed. The original application ID remains unchanged, so this fork cannot necessarily be installed alongside the original app.
 
-**Build status:** Android resources and Java compilation passed with SDK 35 and JDK 17. Full debug APK packaging was stopped after the dex-merge stage took too long in this environment; no APK is included. Playback and UI have not been tested on a device or emulator. A unified online/offline playback queue, background online playback, and actual syllable-timed lyrics remain future work.
+**Build status:** Android resources and Java compiled with SDK 35 and JDK 17. The debug APK build failed during NewPipe Extractor dexing (D8 record desugaring / global synthetics); no APK is included. Playback and UI have not been tested on a device or emulator. Online tracks are integrated into the shared native player and queue, but online playback, background behavior, and extractor availability are unverified. Lyrics are line-synchronized when available, not syllable-timed.
 
 ## Online playback and licensing
 

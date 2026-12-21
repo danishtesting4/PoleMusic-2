@@ -55,6 +55,15 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
         playerQueue = playerManager.getPlayerQueue();
 
         albumArt = findViewById(R.id.album_art);
+        // Keep artwork prominent without overflowing narrow devices or split-screen windows.
+        View artworkCard = findViewById(R.id.album_art_layout);
+        float density = context.getResources().getDisplayMetrics().density;
+        int available = context.getResources().getDisplayMetrics().widthPixels - Math.round(56 * density);
+        int artworkSize = Math.max(1, Math.min(Math.round(300 * density), available));
+        android.view.ViewGroup.LayoutParams artworkParams = artworkCard.getLayoutParams();
+        artworkParams.width = artworkSize;
+        artworkParams.height = artworkSize;
+        artworkCard.setLayoutParams(artworkParams);
         repeatControl = findViewById(R.id.control_repeat);
         shuffleControl = findViewById(R.id.control_shuffle);
         prevControl = findViewById(R.id.control_prev);

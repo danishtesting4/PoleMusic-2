@@ -4,50 +4,111 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:background="@color/windowBackground"
     tools:context=".fragments.SongsFragment">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/search_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="72dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
         app:collapseIcon="@drawable/ic_close"
         app:menu="@menu/menu_songs"
-        app:title="Songs"
+        app:title="@string/library_title"
         app:titleTextAppearance="@style/LibraryToolbarTitle"
-        app:titleTextColor="?android:attr/textColorPrimary" />
+        app:titleTextColor="@color/colorTextHigh" />
 
+    <LinearLayout
+        android:id="@+id/library_controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/search_toolbar"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/play_all_button"
+                style="@style/LibraryActionButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:text="@string/play_all"
+                app:icon="@drawable/ic_controls_play" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/shuffle_button"
+                style="@style/LibraryActionButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:text="@string/shuffle"
+                app:icon="@drawable/ic_controls_shuffle" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/library_count"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/library_songs"
+                android:textColor="@color/colorTextHigh"
+                android:textSize="19sp" />
+            <TextView
+                android:id="@+id/open_playlists"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/local_playlists"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/open_online"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="?selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="2dp"
+                android:text="@string/online_short"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/songs_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/search_toolbar"
-        app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior" />
-
+        android:layout_below="@id/library_controls"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
     <TextView
         android:id="@+id/songs_empty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
+        android:layout_below="@id/library_controls"
         android:gravity="center"
         android:padding="32dp"
         android:text="@string/no_songs"
         android:textColor="@color/colorTextLow"
         android:textSize="15sp"
         android:visibility="gone" />
-
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/shuffle_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentBottom="true"
-        android:layout_margin="16dp"
-        android:contentDescription="@string/image"
-        android:textColor="@color/widgetsColor"
-        app:backgroundTint="@color/windowBackground"
-        app:icon="@drawable/ic_controls_shuffle"
-        app:iconTint="@color/widgetsColor"
-        app:layout_behavior="com.google.android.material.behavior.HideBottomViewOnScrollBehavior" />
-
 </RelativeLayout>

@@ -5,14 +5,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.InputType;
 import android.view.Gravity;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -58,28 +56,22 @@ public class OnlineActivity extends AppCompatActivity {
         TextView view = new TextView(this); view.setText(value); view.setTextSize(size);
         view.setTextColor(getResources().getColor(R.color.colorTextHigh)); return view;
     }
-    private Button button(String label) { Button view = new Button(this); view.setText(label); view.setAllCaps(false); return view; }
     private void buildView() {
-        LinearLayout root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(getResources().getColor(R.color.windowBackground)); root.setPadding(dp(16), dp(8), dp(16), dp(8)); setContentView(root);
-        LinearLayout header = new LinearLayout(this); header.setGravity(Gravity.CENTER_VERTICAL);
-        Button back = button("‹"); back.setContentDescription("Back"); back.setOnClickListener(v -> finish()); header.addView(back);
-        TextView heading = text("Online music", 23); heading.setTypeface(null, android.graphics.Typeface.BOLD); header.addView(heading); root.addView(header);
-        TextView detail = text("Search YouTube Music and play in your queue", 12); detail.setTextColor(getResources().getColor(R.color.colorTextLow)); root.addView(detail);
-        LinearLayout search = new LinearLayout(this); search.setGravity(Gravity.CENTER_VERTICAL);
-        searchInput = new EditText(this); searchInput.setSingleLine(); searchInput.setHint("Song or artist");
-        searchInput.setInputType(InputType.TYPE_CLASS_TEXT); searchInput.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        setContentView(R.layout.activity_online);
+        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.online_toolbar);
+        toolbar.setNavigationOnClickListener(v -> finish());
+        searchInput = findViewById(R.id.online_query);
+        results = findViewById(R.id.online_results);
+        status = findViewById(R.id.online_status);
+        songsButton = findViewById(R.id.online_songs);
+        artistsButton = findViewById(R.id.online_artists);
         searchInput.setOnEditorActionListener((v, action, event) -> { if (action == EditorInfo.IME_ACTION_SEARCH) { search(); return true; } return false; });
-        search.addView(searchInput, new LinearLayout.LayoutParams(0, dp(56), 1)); Button go = button("Search"); go.setOnClickListener(v -> search()); search.addView(go); root.addView(search);
-        LinearLayout tabs = new LinearLayout(this); songsButton = button("Songs"); artistsButton = button("Artists");
-        tabs.addView(songsButton, new LinearLayout.LayoutParams(0, dp(48), 1)); tabs.addView(artistsButton, new LinearLayout.LayoutParams(0, dp(48), 1));
+        findViewById(R.id.online_submit).setOnClickListener(v -> search());
         songsButton.setOnClickListener(v -> { artists = false; updateTabs(); search(); });
-        artistsButton.setOnClickListener(v -> { artists = true; updateTabs(); search(); }); root.addView(tabs); updateTabs();
-        status = text("Search for a song or artist.", 14); status.setPadding(0, dp(12), 0, dp(12)); status.setTextColor(getResources().getColor(R.color.colorTextLow)); root.addView(status);
-        ScrollView scroll = new ScrollView(this); results = new LinearLayout(this); results.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(results); root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        artistsButton.setOnClickListener(v -> { artists = true; updateTabs(); search(); });
+        updateTabs();
     }
-    private void updateTabs() { songsButton.setEnabled(artists); artistsButton.setEnabled(!artists); }
+    private void updateTabs() { songsButton.setAlpha(artists ? .58f : 1f); artistsButton.setAlpha(artists ? 1f : .58f); songsButton.setSelected(!artists); artistsButton.setSelected(artists); }
     private void search() {
         String query = searchInput.getText().toString().trim(); int id = requestId.incrementAndGet(); results.removeAllViews();
         if (query.isEmpty()) { status.setText("Search for a song or artist."); return; }
@@ -103,7 +95,10 @@ public class OnlineActivity extends AppCompatActivity {
         for (InfoItem item : items) {
             LinearLayout row = new LinearLayout(this); row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(0, dp(7), 0, dp(7));
             row.setBackgroundResource(android.R.drawable.list_selector_background); row.setClickable(true); row.setFocusable(true);
-            ImageView art = new ImageView(this); art.setScaleType(ImageView.ScaleType.CENTER_CROP); row.addView(art, new LinearLayout.LayoutParams(dp(54), dp(54)));
+            com.google.android.material.card.MaterialCardView cover = new com.google.android.material.card.MaterialCardView(this);
+            cover.setRadius(dp(7)); cover.setCardElevation(0);
+            ImageView art = new ImageView(this); art.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            cover.addView(art, new android.view.ViewGroup.LayoutParams(-1, -1)); row.addView(cover, new LinearLayout.LayoutParams(dp(54), dp(54)));
             String image = item.getThumbnails().isEmpty() ? "" : item.getThumbnails().get(0).getUrl();
             Glide.with(this).load(image).placeholder(R.drawable.ic_album_art).error(R.drawable.ic_album_art).into(art);
             LinearLayout labels = new LinearLayout(this); labels.setOrientation(LinearLayout.VERTICAL); labels.setPadding(dp(12), 0, 0, 0);

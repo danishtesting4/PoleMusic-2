@@ -11,11 +11,12 @@
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/search_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="64dp"
             app:collapseIcon="@drawable/ic_back"
             app:menu="@menu/menu_add_to_queue"
             app:navigationIcon="@drawable/ic_back"
             app:title="Albums"
+            app:titleTextAppearance="@style/LibraryToolbarTitle"
             app:titleTextColor="?android:attr/textColorPrimary" />
 
         <RelativeLayout
@@ -23,8 +24,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/search_toolbar"
-            android:background="?colorOnPrimary"
-            android:elevation="10dp">
+            android:background="@color/windowBackground"
+            android:elevation="0dp">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/albums_layout"
@@ -39,8 +40,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/album_details_layout"
-            android:background="?colorOnPrimary"
-            android:elevation="10dp"
+            android:background="@color/windowBackground"
+            android:elevation="0dp"
             android:orientation="vertical"
             android:paddingBottom="20dp">
 
@@ -48,9 +49,9 @@
                 android:id="@+id/album_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/nunito_sans_semibold"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp"
+                android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
                 android:textColor="@color/colorTextHigh"
                 android:textSize="@dimen/text_big"
@@ -60,8 +61,8 @@
                 android:id="@+id/album_song_count"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:fontFamily="@font/nunito_sans_semibold"
+                android:layout_marginStart="20dp"
+                android:fontFamily="sans-serif-medium"
                 android:textAllCaps="true"
                 android:textColor="@color/colorTextMed"
                 android:textSize="@dimen/text_big_med"
@@ -72,11 +73,11 @@
         <RelativeLayout
             android:id="@+id/divider"
             android:layout_width="match_parent"
-            android:layout_height="2dp"
+            android:layout_height="1dp"
             android:layout_below="@id/album_details"
             android:layout_marginStart="5dp"
             android:layout_marginEnd="5dp"
-            android:background="@drawable/tab_indicator" />
+            android:background="@color/actionSurface" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/songs_layout"
@@ -94,9 +95,9 @@
         android:layout_margin="16dp"
         android:contentDescription="@string/image"
         android:textColor="@color/widgetsColor"
-        app:backgroundTint="@color/windowBackground"
+        app:backgroundTint="?attr/colorPrimary"
         app:icon="@drawable/ic_controls_shuffle"
-        app:iconTint="@color/widgetsColor"
+        app:iconTint="@android:color/white"
         app:layout_behavior="com.google.android.material.behavior.HideBottomViewOnScrollBehavior" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

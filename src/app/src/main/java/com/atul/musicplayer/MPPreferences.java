@@ -28,7 +28,7 @@ public class MPPreferences {
     }
 
     public static int getTheme(Context context) {
-        return getSharedPref(context).getInt(MPConstants.SETTINGS_THEME, R.color.blue);
+        return getSharedPref(context).getInt(MPConstants.SETTINGS_THEME, R.color.red);
     }
 
     public static void storeAlbumRequest(Context context, boolean val) {

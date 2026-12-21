@@ -148,33 +148,15 @@ public class MusicLibraryHelper {
     }
 
     public static String formatDuration(long duration) {
-        long seconds = TimeUnit.MILLISECONDS.toSeconds(duration);
-        String second = String.valueOf(seconds);
-
-        if (second.length() == 1)
-            second = "0" + second;
-        else
-            second = second.substring(0, 2);
-
-        return String.format(Locale.getDefault(), "%02dm %ss",
-                TimeUnit.MILLISECONDS.toMinutes(duration),
-                second
-        );
+        long seconds = TimeUnit.MILLISECONDS.toSeconds(Math.max(0, duration));
+        return String.format(Locale.getDefault(), "%02dm %02ds", seconds / 60, seconds % 60);
     }
 
     public static String formatDurationTimeStyle(long duration) {
-        long seconds = TimeUnit.MILLISECONDS.toSeconds(duration);
-        String second = String.valueOf(seconds);
-
-        if (second.length() == 1)
-            second = "0" + second;
-        else
-            second = second.substring(0, 2);
-
-        return String.format(Locale.getDefault(), "%02d:%s",
-                TimeUnit.MILLISECONDS.toMinutes(duration),
-                second
-        );
+        long seconds = TimeUnit.MILLISECONDS.toSeconds(Math.max(0, duration));
+        long hours = seconds / 3600;
+        if (hours > 0) return String.format(Locale.getDefault(), "%d:%02d:%02d", hours, (seconds / 60) % 60, seconds % 60);
+        return String.format(Locale.getDefault(), "%d:%02d", seconds / 60, seconds % 60);
     }
 
     public static String formatDate(long dateAdded) {

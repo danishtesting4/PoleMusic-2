@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/windowBackground"
     tools:context=".MainActivity">
 
     <LinearLayout
@@ -25,7 +26,7 @@
             android:id="@+id/tabs"
             style="?attr/tabStyle"
             android:layout_width="match_parent"
-            android:layout_height="68dp"
+            android:layout_height="64dp"
             android:layout_weight="0"
             android:background="@color/colorBackgroundHigh"
             android:contentDescription="@string/tab_layout_title"
@@ -34,7 +35,7 @@
             app:tabTextAppearance="@style/PlayerTabText"
             app:tabPaddingTop="5dp"
             app:tabPaddingBottom="5dp"
-            app:tabIndicator="@drawable/tab_indicator"
+            app:tabIndicatorHeight="0dp"
             app:tabIndicatorAnimationMode="linear"
             app:tabIndicatorFullWidth="false"
             app:tabRippleColor="?colorPrimary" />

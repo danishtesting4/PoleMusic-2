@@ -21,7 +21,7 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/BaseTheme.Blue">
+        android:theme="@style/BaseTheme.Red">
         <activity android:name=".activities.OnlineActivity" android:exported="false" />
         <activity android:name=".activities.SelectedArtistActivity" />
         <activity android:name=".activities.SelectedAlbumActivity" />

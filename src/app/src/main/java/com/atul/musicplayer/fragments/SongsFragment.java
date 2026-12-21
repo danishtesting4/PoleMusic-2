@@ -24,7 +24,7 @@ import com.atul.musicplayer.listener.MusicSelectListener;
 import com.atul.musicplayer.model.Music;
 import com.atul.musicplayer.viewmodel.MainViewModel;
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +39,9 @@ public class SongsFragment extends Fragment implements SearchView.OnQueryTextLis
 
     private MaterialToolbar toolbar;
     private SearchView searchView;
-    private ExtendedFloatingActionButton shuffleControl;
+    private MaterialButton shuffleControl;
+    private MaterialButton playAllControl;
+    private TextView libraryCount;
     private TextView emptyState;
 
     public SongsFragment() {
@@ -67,6 +69,11 @@ public class SongsFragment extends Fragment implements SearchView.OnQueryTextLis
 
         shuffleControl = view.findViewById(R.id.shuffle_button);
         emptyState = view.findViewById(R.id.songs_empty);
+        libraryCount = view.findViewById(R.id.library_count);
+        playAllControl = view.findViewById(R.id.play_all_button);
+        playAllControl.setOnClickListener(v -> listener.playQueue(new ArrayList<>(musicList), false));
+        view.findViewById(R.id.open_playlists).setOnClickListener(v -> Playlists.browse(requireContext(), unChangedList, listener));
+        view.findViewById(R.id.open_online).setOnClickListener(v -> ((MainActivity) requireActivity()).openOnlineMusic(""));
 
         RecyclerView recyclerView = view.findViewById(R.id.songs_layout);
         recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
@@ -157,8 +164,9 @@ public class SongsFragment extends Fragment implements SearchView.OnQueryTextLis
         musicList.addAll(list);
         songsAdapter.notifyDataSetChanged();
 
-        shuffleControl.setText(String.valueOf(musicList.size()));
-        shuffleControl.setVisibility(musicList.isEmpty() ? View.GONE : View.VISIBLE);
+        libraryCount.setText(getResources().getQuantityString(R.plurals.library_song_count, musicList.size(), musicList.size()));
+        shuffleControl.setEnabled(!musicList.isEmpty());
+        playAllControl.setEnabled(!musicList.isEmpty());
         emptyState.setText(searchView != null && searchView.getQuery().length() > 0 ? R.string.no_search_results : R.string.no_songs);
         emptyState.setVisibility(musicList.isEmpty() ? View.VISIBLE : View.GONE);
     }

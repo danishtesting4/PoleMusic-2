@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/windowBackground"
     android:orientation="vertical"
     tools:context=".fragments.SettingsFragment">
 
@@ -27,12 +28,12 @@
             android:layout_height="match_parent"
             android:layout_below="@id/toolbar"
             android:orientation="vertical"
-            android:padding="10dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/nunito_sans_semibold"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/ui"
                 android:textColor="?colorPrimary"
                 android:textSize="@dimen/text_big_med"
@@ -48,7 +49,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="16dp">
 
                 <ImageView
                     android:id="@+id/current_theme_mode"
@@ -70,7 +71,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/select_default_theme"
                         android:textColor="@color/colorTextHigh"
                         android:textSize="@dimen/text_big" />
@@ -78,7 +79,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/theme_mode_sub_text"
                         android:textColor="@color/colorTextMed"
                         android:textSize="@dimen/text_big_med" />
@@ -133,7 +134,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="16dp">
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -153,7 +154,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/select_accent_color"
                         android:textColor="@color/colorTextHigh"
                         android:textSize="@dimen/text_big" />
@@ -161,7 +162,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/choose_your_favorite_color_of_choice"
                         android:textColor="@color/colorTextMed"
                         android:textSize="@dimen/text_big_med" />
@@ -186,7 +187,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="16dp">
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -207,7 +208,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/show_embedded_album_arts"
                         android:textColor="@color/colorTextHigh"
                         android:textSize="@dimen/text_big" />
@@ -215,7 +216,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/huge_improve_in_performance_if_disabled"
                         android:textColor="@color/colorTextMed"
                         android:textSize="@dimen/text_big_med" />
@@ -235,7 +236,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:fontFamily="@font/nunito_sans_semibold"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/general"
                 android:textColor="?colorPrimary"
                 android:textSize="@dimen/text_medium"
@@ -251,7 +252,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="16dp">
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -272,7 +273,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/folder_option_title"
                         android:textColor="@color/colorTextHigh"
                         android:textSize="@dimen/text_big" />
@@ -280,7 +281,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/folder_option_sub"
                         android:textColor="@color/colorTextMed"
                         android:textSize="@dimen/text_big_med" />
@@ -297,7 +298,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="16dp">
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -318,7 +319,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/refresh_title"
                         android:textColor="@color/colorTextHigh"
                         android:textSize="@dimen/text_big" />
@@ -326,7 +327,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/refresh_subtitle"
                         android:textColor="@color/colorTextMed"
                         android:textSize="@dimen/text_big_med" />
@@ -343,7 +344,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="16dp">
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -364,7 +365,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/auto_play_next_songs"
                         android:textColor="@color/colorTextHigh"
                         android:textSize="@dimen/text_big" />
@@ -372,7 +373,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/auto_play_summary"
                         android:textColor="@color/colorTextMed"
                         android:textSize="@dimen/text_big_med" />
@@ -396,7 +397,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="16dp">
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -417,7 +418,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/rate_title"
                         android:textColor="@color/colorTextHigh"
                         android:textSize="@dimen/text_big" />
@@ -425,7 +426,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fontFamily="@font/nunito_sans"
+                        android:fontFamily="sans-serif"
                         android:text="@string/rate_subtitle"
                         android:textColor="@color/colorTextMed"
                         android:textSize="@dimen/text_big_med" />

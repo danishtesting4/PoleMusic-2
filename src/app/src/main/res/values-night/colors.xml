@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <color name="red">#ef9a9a</color>
+    <color name="red">#FF5368</color>
     <color name="pink">#f48fb1</color>
     <color name="purple">#ce93d8</color>
     <color name="deep_purple">#b39ddb</color>
@@ -21,18 +21,19 @@
     <color name="grey">#eeeeee</color>
     <color name="blue_grey">#b0bec5</color>
 
-    <color name="windowBackground">#151517</color>
+    <color name="windowBackground">#111113</color>
     <color name="widgetsColor">#fafafa</color>
     <color name="systemBarsColor">#313131</color>
 
     <!--    background colors -->
-    <color name="colorBackgroundHigh">#151517</color>
+    <color name="colorBackgroundHigh">#111113</color>
 
     <!--  text colors -->
     <color name="colorTextHigh">#FAFAFA</color>
     <color name="colorTextMed">#D4D3D8</color>
     <color name="colorTextLow">#AAA9B1</color>
 
-    <color name="playerSurface">#252528</color>
+    <color name="playerSurface">#29292E</color>
     <color name="surfaceBorder">#39393E</color>
+    <color name="actionSurface">#29292E</color>
 </resources>

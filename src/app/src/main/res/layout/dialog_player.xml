@@ -4,15 +4,16 @@
     android:id="@+id/root_layout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@color/windowBackground"
     android:fillViewport="true">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingStart="24dp"
+        android:paddingStart="28dp"
         android:paddingTop="16dp"
-        android:paddingEnd="24dp"
+        android:paddingEnd="28dp"
         android:paddingBottom="28dp">
         <View
             android:layout_width="36dp"
@@ -21,20 +22,20 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
-            android:letterSpacing="0.12"
+            android:letterSpacing="0.08"
             android:text="@string/now_playing_label"
             android:textColor="@color/colorTextLow"
             android:textSize="11sp"
             android:textStyle="bold" />
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/album_art_layout"
-            android:layout_width="240dp"
-            android:layout_height="240dp"
-            android:layout_marginTop="24dp"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="8dp">
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:layout_marginTop="26dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="10dp">
             <ImageView
                 android:id="@+id/album_art"
                 android:layout_width="match_parent"
@@ -50,25 +51,25 @@
             android:layout_marginTop="24dp"
             android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
-            android:gravity="center"
+            android:gravity="start"
             android:maxLines="1"
             android:textColor="@color/colorTextHigh"
-            android:textSize="24sp" />
+            android:textSize="23sp" />
         <TextView
             android:id="@+id/song_album"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:ellipsize="end"
-            android:gravity="center"
+            android:gravity="start"
             android:maxLines="1"
-            android:textColor="@color/colorTextLow"
-            android:textSize="14sp" />
+            android:textColor="?attr/colorPrimary"
+            android:textSize="16sp" />
         <SeekBar
             android:id="@+id/song_progress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="22dp"
             android:contentDescription="@string/seek_track" />
         <LinearLayout
             android:layout_width="match_parent"

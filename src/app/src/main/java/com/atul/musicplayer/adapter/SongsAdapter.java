@@ -53,16 +53,8 @@ public class SongsAdapter extends RecyclerView.Adapter<SongsAdapter.MyViewHolder
                         music.album)
         );
 
-        if (music.dateAdded == -1)
-            holder.songHistory.setVisibility(View.GONE);
-        else {
-            holder.songHistory.setVisibility(View.VISIBLE);
-            holder.songHistory.setText(
-                    String.format(Locale.getDefault(), "%s • %s",
-                            MusicLibraryHelper.formatDuration(music.duration),
-                            MusicLibraryHelper.formatDate(music.dateAdded))
-            );
-        }
+        // Keep library rows focused on title and artist; date sorting remains available.
+        holder.songHistory.setVisibility(View.GONE);
 
         if (state) {
             if (!music.albumArt.isEmpty()) {

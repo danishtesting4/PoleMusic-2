@@ -71,4 +71,26 @@
     <string name="no_songs">Your library is empty. Add music to your device or check music permissions.</string>
     <string name="no_search_results">No songs found. Try a different search.</string>
     <string name="online_music">Online music</string>
+    <string name="library_title">Library</string>
+    <string name="library_songs">Songs</string>
+    <string name="play_all">Play</string>
+    <string name="online_short">Online</string>
+    <plurals name="library_song_count">
+        <item quantity="one">Songs · %d</item>
+        <item quantity="other">Songs · %d</item>
+    </plurals>
+    <string name="tab_library">Library</string>
+    <string name="tab_search">Search</string>
+    <string name="discover_hint">Artists, songs, or albums</string>
+    <string name="search_your_library">Your Library</string>
+    <string name="discover_initial">Search the music on your device.</string>
+    <string name="discover_online">Search online music</string>
+    <plurals name="discover_results_count"><item quantity="one">%d song found</item><item quantity="other">%d songs found</item></plurals>
+    <string name="online_description">Find a song or artist and listen in your queue.</string>
+    <string name="online_initial">Search for a song or artist.</string>
+    <string name="up_next">Playing Next</string>
+    <string name="queue_hint">Drag to reorder · tap × to remove</string>
+    <string name="reorder_track">Reorder track</string>
+    <string name="remove_track">Remove track from queue</string>
+    <string name="lyrics_heading">Lyrics</string>
 </resources>
