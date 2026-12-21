@@ -2,10 +2,12 @@ package com.atul.musicplayer;
 
 import android.app.Activity;
 import android.content.pm.PackageManager;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Handler;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -19,11 +21,13 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager.widget.ViewPager;
 
 import com.atul.musicplayer.activities.PlayerDialog;
+import com.atul.musicplayer.activities.OnlineActivity;
 import com.atul.musicplayer.activities.QueueDialog;
 import com.atul.musicplayer.adapter.MainPagerAdapter;
 import com.atul.musicplayer.dialogs.SleepTimerDialog;
 import com.atul.musicplayer.dialogs.SleepTimerDisplayDialog;
 import com.atul.musicplayer.helper.MusicLibraryHelper;
+import com.atul.musicplayer.helper.Motion;
 import com.atul.musicplayer.helper.PermissionHelper;
 import com.atul.musicplayer.helper.ThemeHelper;
 import com.atul.musicplayer.listener.MusicSelectListener;
@@ -61,6 +65,7 @@ public class MainActivity extends AppCompatActivity
     private PlayerBuilder playerBuilder;
     private PlayerManager playerManager;
     private boolean albumState;
+    private long displayedTrackId = Long.MIN_VALUE;
     private MainViewModel viewModel;
 
     @Override
@@ -106,7 +111,6 @@ public class MainActivity extends AppCompatActivity
 
     private void setPlayerView() {
         if (playerManager != null && playerManager.isPlaying()) {
-            playerView.setVisibility(View.VISIBLE);
             onMusicSet(playerManager.getCurrentMusic());
         }
     }
@@ -139,6 +143,18 @@ public class MainActivity extends AppCompatActivity
                 tab.setText(labels[i]);
             }
         }
+        tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override public void onTabSelected(TabLayout.Tab tab) {
+                View strip = tabs.getChildAt(0);
+                if (strip instanceof ViewGroup) {
+                    ViewGroup group = (ViewGroup) strip;
+                    if (tab.getPosition() >= 0 && tab.getPosition() < group.getChildCount())
+                        Motion.pulse(group.getChildAt(tab.getPosition()));
+                }
+            }
+            @Override public void onTabUnselected(TabLayout.Tab tab) { }
+            @Override public void onTabReselected(TabLayout.Tab tab) { }
+        });
     }
 
     public void manageStoragePermission(Activity context) {
@@ -189,11 +205,7 @@ public class MainActivity extends AppCompatActivity
     @Override
     public void addToQueue(List<Music> musicList) {
         if (!musicList.isEmpty()) {
-            if (playerManager != null && playerManager.isPlaying())
-                playerManager.addMusicQueue(musicList);
-            else if (playerManager != null)
-                playerManager.setMusicList(musicList);
-
+            if (playerManager != null) playerManager.addMusicQueue(musicList);
             setPlayerView();
         }
     }
@@ -228,7 +240,13 @@ public class MainActivity extends AppCompatActivity
         songDetails.setText(
                 String.format(Locale.getDefault(), "%s • %s",
                         music.artist, music.album));
-        playerView.setVisibility(View.VISIBLE);
+        boolean newlyVisible = playerView.getVisibility() != View.VISIBLE;
+        if (newlyVisible) Motion.reveal(playerView);
+        else if (displayedTrackId != music.id) {
+            Motion.pulse(albumArt);
+            Motion.pulse(songName);
+        }
+        displayedTrackId = music.id;
 
         if (albumState)
             Glide.with(getApplicationContext())
@@ -250,12 +268,15 @@ public class MainActivity extends AppCompatActivity
 
     @Override
     public void onRelease() {
+        playerView.animate().cancel();
         playerView.setVisibility(View.GONE);
+        displayedTrackId = Long.MIN_VALUE;
     }
 
     @Override
     public void onClick(View v) {
         int id = v.getId();
+        if (id == R.id.control_play_pause || id == R.id.control_queue) Motion.pulse(v);
 
         if (id == R.id.control_play_pause)
             playerManager.playPause();
@@ -265,6 +286,26 @@ public class MainActivity extends AppCompatActivity
 
         else if (id == R.id.player_layout)
             setUpPlayerDialog();
+    }
+
+    public void openOnlineMusic(String query) {
+        Intent intent = new Intent(this, OnlineActivity.class);
+        intent.putExtra("query", query);
+        startActivityForResult(intent, 2401);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != 2401 || resultCode != RESULT_OK || data == null) return;
+        java.util.ArrayList<Music> tracks = data.getParcelableArrayListExtra("tracks");
+        if (tracks == null || tracks.isEmpty()) return;
+        if (playerManager == null) {
+            android.widget.Toast.makeText(this, "Player is still starting. Please try again.", android.widget.Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (data.getBooleanExtra("enqueue", false)) addToQueue(tracks);
+        else playQueue(tracks, false);
     }
 
     private void setUpPlayerDialog() {

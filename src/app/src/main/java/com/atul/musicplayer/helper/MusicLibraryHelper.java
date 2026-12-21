@@ -124,6 +124,7 @@ public class MusicLibraryHelper {
     }
 
     public static Bitmap getThumbnail(Context context, String uri) {
+        if (uri == null || uri.startsWith("https://") || uri.startsWith("http://")) return null;
         try {
             ParcelFileDescriptor fileDescriptor = context.getContentResolver().openFileDescriptor(Uri.parse(uri), "r");
             if (uri == null)
@@ -133,7 +134,7 @@ public class MusicLibraryHelper {
             fileDescriptor.close();
 
             return bitmap;
-        } catch (IOException e) {
+        } catch (IOException | IllegalArgumentException e) {
             return null;
         }
     }
@@ -192,6 +193,7 @@ public class MusicLibraryHelper {
     }
 
     public static int[] getBitSampleRates(Music music) {
+        if (music == null || music.isOnline()) return new int[]{0, 0};
         try {
             MediaExtractor extractor = new MediaExtractor();
             extractor.setDataSource(music.absolutePath);

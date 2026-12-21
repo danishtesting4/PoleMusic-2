@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.atul.musicplayer.R;
+import com.atul.musicplayer.MainActivity;
 import com.atul.musicplayer.adapter.SongsAdapter;
 import com.atul.musicplayer.helper.ListHelper;
 import com.atul.musicplayer.helper.Playlists;
@@ -94,6 +95,10 @@ public class SongsFragment extends Fragment implements SearchView.OnQueryTextLis
                 return true;
             } else if (id == R.id.local_playlists) {
                 Playlists.browse(requireContext(), unChangedList, listener);
+                return true;
+            } else if (id == R.id.online_music) {
+                String query = searchView != null ? searchView.getQuery().toString().trim() : "";
+                ((MainActivity) requireActivity()).openOnlineMusic(query);
                 return true;
             } else if (id == R.id.search_youtube_music) {
                 String query = searchView != null ? searchView.getQuery().toString().trim() : "";

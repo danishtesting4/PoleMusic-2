@@ -109,14 +109,13 @@ public class SongsAdapter extends RecyclerView.Adapter<SongsAdapter.MyViewHolder
             });
 
             itemView.findViewById(R.id.root_layout).setOnClickListener(v -> {
-                        int position = getAdapterPosition();
-                        if (position == RecyclerView.NO_POSITION) return;
+                        if (getAdapterPosition() == RecyclerView.NO_POSITION) return;
                         List<Music> toPlay = new ArrayList<>();
                         boolean autoPlay = MPPreferences.getAutoPlay(itemView.getContext());
                         if (autoPlay) {
-                            toPlay.addAll(musicList.subList(position, musicList.size()));
+                            toPlay.addAll(musicList.subList(getAdapterPosition(), musicList.size()));
                         } else {
-                            toPlay.add(musicList.get(position));
+                            toPlay.add(musicList.get(getAdapterPosition()));
                         }
                         listener.playQueue(toPlay, false);
                     }

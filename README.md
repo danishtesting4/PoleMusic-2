@@ -5,18 +5,27 @@ This fork keeps the original Android local-music player and adds an initial set 
 - Search local songs, albums, and artists using multiple words, ignoring case and accents.
 - Create, play, and delete local playlists. Long-press a song to add it; open **Playlists** from the Songs screen overflow menu to play or remove tracks. Playlists use MediaStore IDs; if Android rebuilds the media library, entries may no longer resolve.
 - Open the current local song’s lyrics from the player. LRCLIB provides line timestamps when available; tap a line to seek. Plain lyrics are shown without synchronization. Syllable-level sync is **not implemented**.
-- **Search YouTube Music** in the Songs overflow menu opens the YouTube Music app or website. Online playback is external, not integrated into this app, and does not share the local queue or lyrics.
+- **Online music** in the Songs overflow menu searches songs and artist channels directly via NewPipe Extractor. Choose a song to play in the native player or add it to the queue. A separate server is not required. The older external YouTube Music shortcut remains.
+- Refreshed library and player layouts, with subtle navigation, player-control, mini-player and lyric transitions. Custom motion is disabled when Android animations are turned off.
 - Fixes to local library updates, queue ownership, media cursor handling, and the player’s initial time display.
 
 ## Build and status
 
 Open `src/` in Android Studio with JDK 17, Android SDK Platform 35 and the matching Android build tools, then run the `app` configuration. Or from `src/`, run `./gradlew :app:assembleDebug`. Debug builds use the normal Android debug signing key; the original developer’s machine-specific keystore path has been removed. The original application ID remains unchanged, so this fork cannot necessarily be installed alongside the original app.
 
-**Not yet verified on a device:** this environment has no Android SDK or emulator. The debug build attempt timed out during Gradle setup, so no APK is included. In-app YouTube Music streaming, merged online/offline queues, and actual syllable-timed lyrics remain future work.
+**Build status:** Android resources and Java compilation passed with SDK 35 and JDK 17. Full debug APK packaging was stopped after the dex-merge stage took too long in this environment; no APK is included. Playback and UI have not been tested on a device or emulator. A unified online/offline playback queue, background online playback, and actual syllable-timed lyrics remain future work.
+
+## Online playback and licensing
+
+The app uses [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor) v0.27.2, licensed GPL-3.0-or-later. The combined app is distributed under GPL-3.0-or-later; see `COPYING`. The original project's Unlicense is preserved in `LICENSE` and `src/LICENSE`. NewPipe is a third-party project; this fork is not affiliated with it.
+
+Open **Songs → overflow menu → Online music** to search. Tap a result and select **Play now** or **Add to queue**. The shared player resolves an available progressive M4A stream when a track begins; the stream URL is not saved. Search, audio, and images connect to YouTube/Google. The native player is intended to provide the same queue, notification and background controls as local playback, but these have not been verified on a device. Online availability, seeking, stream formats, region restrictions, verification challenges, and upstream changes can prevent playback. Artist search currently searches YouTube channels and uses the selected name to find songs, not an artist profile page. Online tracks are not saved to local playlists. Lyrics use LRCLIB and may not match video titles.
+
+Google Play and service terms may restrict this type of client; review distribution and service policies independently.
 
 ## Privacy changes in this fork
 
-When you open Lyrics, the app sends the current song title, artist, album, and duration to LRCLIB over HTTPS. Choosing YouTube Music opens an external service and sends the entered search query. The original privacy policy below predates these fork changes. Local playlists stay on the device.
+When you open Lyrics, the app sends the current song title, artist, album, and duration to LRCLIB over HTTPS. Online search sends the entered query to your configured discovery server and onward to YouTube Music; thumbnails and the embedded player connect to YouTube/Google. The external YouTube Music shortcut sends your query to that service. The original privacy policy below predates these fork changes. Local playlists stay on the device.
 
 ---
 

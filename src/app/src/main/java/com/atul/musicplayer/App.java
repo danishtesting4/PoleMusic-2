@@ -3,6 +3,8 @@ package com.atul.musicplayer;
 import android.annotation.SuppressLint;
 import android.app.Application;
 import android.content.Context;
+import org.schabi.newpipe.extractor.NewPipe;
+import com.atul.musicplayer.online.ExtractorDownloader;
 
 public class App extends Application {
     @SuppressLint("StaticFieldLeak")
@@ -16,5 +18,6 @@ public class App extends Application {
         super.onCreate();
 
         App.context = getApplicationContext();
+        NewPipe.init(new ExtractorDownloader());
     }
 }

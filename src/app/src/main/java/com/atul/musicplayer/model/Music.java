@@ -57,6 +57,10 @@ public class Music implements Parcelable {
         this.albumArt = albumArt.toString();
     }
 
+    public boolean isOnline() {
+        return "@online".equals(relativePath) && absolutePath.startsWith("https://");
+    }
+
     protected Music(Parcel in) {
         artist = in.readString();
         title = in.readString();

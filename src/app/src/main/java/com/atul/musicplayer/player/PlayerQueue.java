@@ -51,9 +51,6 @@ public class PlayerQueue {
         this.played = new ArrayList<>();
         this.currentQueue = new ArrayList<>(currentQueue);
         this.currentPosition = 0;
-        if (this.shuffle) {
-            Collections.shuffle(this.currentQueue);
-        }
     }
 
     public int getCurrentPosition() {
@@ -66,6 +63,7 @@ public class PlayerQueue {
     }
 
     public void addMusicListToQueue(List<Music> music) {
+        if (played == null) played = new ArrayList<>();
         if (currentQueue == null) {
             currentQueue = new ArrayList<>(music);
         } else {

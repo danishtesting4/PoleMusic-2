@@ -13,6 +13,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import com.atul.musicplayer.model.Music;
+import com.atul.musicplayer.helper.Motion;
 import com.atul.musicplayer.player.PlayerManager;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
@@ -149,12 +150,14 @@ public class LyricsDialog extends BottomSheetDialog {
             int index = -1;
             for (int i = 0; i < lines.size() && lines.get(i).timeMs <= position; i++) index = i;
             if (index != active) {
-                if (active >= 0) { lines.get(active).view.setAlpha(.45f); lines.get(active).view.setTypeface(null, Typeface.NORMAL); }
+                if (active >= 0) { Motion.fadeTo(lines.get(active).view, .45f); lines.get(active).view.setTypeface(null, Typeface.NORMAL); }
                 active = index;
                 if (active >= 0) {
                     View view = lines.get(active).view;
-                    view.setAlpha(1f); ((TextView) view).setTypeface(null, Typeface.BOLD);
-                    scroll.smoothScrollTo(0, Math.max(0, view.getTop() - dp(100)));
+                    Motion.fadeTo(view, 1f); ((TextView) view).setTypeface(null, Typeface.BOLD);
+                    int target = Math.max(0, view.getTop() - dp(100));
+                    if (Motion.enabled(scroll)) scroll.smoothScrollTo(0, target);
+                    else scroll.scrollTo(0, target);
                 }
             }
             main.postDelayed(this, 250);

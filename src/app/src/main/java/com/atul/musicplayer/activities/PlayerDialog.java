@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 
 import com.atul.musicplayer.R;
 import com.atul.musicplayer.helper.MusicLibraryHelper;
+import com.atul.musicplayer.helper.Motion;
 import com.atul.musicplayer.listener.PlayerDialogListener;
 import com.atul.musicplayer.model.Music;
 import com.atul.musicplayer.player.PlayerListener;
@@ -97,7 +98,7 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
         shuffleControl.setOnClickListener(this);
         musicQueue.setOnClickListener(this);
         sleepTimer.setOnClickListener(this);
-        findViewById(R.id.show_lyrics).setOnClickListener(v -> new LyricsDialog(getContext(), playerManager).show());
+        findViewById(R.id.show_lyrics).setOnClickListener(v -> { Motion.pulse(v); new LyricsDialog(getContext(), playerManager).show(); });
 
         currentDuration.setText(getContext().getString(R.string.zero_time));
     }
@@ -173,6 +174,8 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
     @Override
     public void onMusicSet(Music music) {
         setUpUi();
+        Motion.pulse(albumArt);
+        Motion.pulse(songName);
     }
 
     @Override
@@ -187,6 +190,7 @@ public class PlayerDialog extends BottomSheetDialog implements SeekBar.OnSeekBar
 
     @Override
     public void onClick(View v) {
+        Motion.pulse(v);
         int id = v.getId();
         if (id == R.id.control_repeat) setRepeat();
         else if (id == R.id.control_shuffle) setShuffle();

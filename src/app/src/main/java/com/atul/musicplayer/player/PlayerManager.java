@@ -26,6 +26,9 @@ import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.PowerManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
 import android.support.v4.media.session.PlaybackStateCompat;
 
 import androidx.annotation.NonNull;
@@ -33,6 +36,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 
 import com.atul.musicplayer.model.Music;
+import com.atul.musicplayer.online.OnlineMusic;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +53,11 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     private final MutableLiveData<Integer> progressPercent = new MutableLiveData<>();
     private final Observer<Integer> progressObserver;
     private int playerState;
+    private final java.util.concurrent.ExecutorService streamResolver = java.util.concurrent.Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private int loadGeneration = 0;
+    private volatile boolean preparing = false;
+    private boolean sourceFailed = false;
     private MediaPlayer mediaPlayer;
     private NotificationReceiver notificationReceiver;
     private PlayerNotificationManager notificationManager;
@@ -150,7 +159,7 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
         if (nm != null) nm.updateNotification();
 
         int playbackState = isPlaying() ? PlaybackStateCompat.STATE_PLAYING : PlaybackStateCompat.STATE_PAUSED;
-        int currentPosition = mediaPlayer == null ? 0 : mediaPlayer.getCurrentPosition();
+        int currentPosition = getCurrentPosition();
 
         playerService.getMediaSessionCompat().setPlaybackState(
                 new PlaybackStateCompat.Builder()
@@ -170,11 +179,11 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     }
 
     public int getCurrentPosition() {
-        return mediaPlayer != null ? mediaPlayer.getCurrentPosition() : 0;
+        try { return mediaPlayer != null && !preparing ? mediaPlayer.getCurrentPosition() : 0; } catch (IllegalStateException e) { return 0; }
     }
 
     public int getDuration() {
-        return mediaPlayer != null ? mediaPlayer.getDuration() : 0;
+        try { return mediaPlayer != null && !preparing ? mediaPlayer.getDuration() : 0; } catch (IllegalStateException e) { return 0; }
     }
 
     public PlayerQueue getPlayerQueue() {
@@ -199,10 +208,9 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     }
 
     public void addMusicQueue(List<Music> musicList) {
+        boolean wasEmpty = playerQueue.getCurrentQueue() == null || playerQueue.getCurrentQueue().isEmpty();
         playerQueue.addMusicListToQueue(new ArrayList<>(musicList));
-
-        if (mediaPlayer == null || !mediaPlayer.isPlaying())
-            initMediaPlayer();  // play when ready
+        if (wasEmpty && !musicList.isEmpty()) initMediaPlayer();
     }
 
     public int getAudioSessionId() {
@@ -234,7 +242,9 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
 
     @Override
     public void onPrepared(MediaPlayer mp) {
+        preparing = false;
         mp.start();
+        setPlayerState(PlayerListener.State.PLAYING);
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 playerService.startForeground(NOTIFICATION_ID, notificationManager.createNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
@@ -255,7 +265,7 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     }
 
     public boolean isPlaying() {
-        return isMediaPlayer() && mediaPlayer.isPlaying();
+        try { return !preparing && isMediaPlayer() && mediaPlayer.isPlaying(); } catch (IllegalStateException e) { return false; }
     }
 
     public boolean isMediaPlayer() {
@@ -263,7 +273,7 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     }
 
     public void pauseMediaPlayer() {
-        if (mediaPlayer == null) return;
+        if (mediaPlayer == null || preparing) return;
         setPlayerState(PlayerListener.State.PAUSED);
         mediaPlayer.pause();
 
@@ -272,9 +282,11 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     }
 
     public void resumeMediaPlayer() {
+        if (preparing) return;
         if (!isPlaying()) {
             if (mediaPlayer == null) {
                 initMediaPlayer();
+                return;
             }
             mediaPlayer.start();
             setPlayerState(PlayerListener.State.RESUMED);
@@ -298,12 +310,15 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     }
 
     public void playPause() {
+        if (preparing) return;
+        if (sourceFailed) { initMediaPlayer(); return; }
         if (isPlaying()) {
             mediaPlayer.pause();
             setPlayerState(PlayerListener.State.PAUSED);
         } else {
             if (mediaPlayer == null) {
                 initMediaPlayer();
+                return;
             }
             mediaPlayer.start();
             setPlayerState(PlayerListener.State.PLAYING);
@@ -311,6 +326,9 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     }
 
     public void release() {
+        loadGeneration++;
+        preparing = false;
+        streamResolver.shutdownNow();
         progressPercent.removeObserver(progressObserver);
         audioManager.abandonAudioFocus(audioFocusChangeListener);
 
@@ -337,7 +355,7 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     }
 
     public void seekTo(int position) {
-        if (mediaPlayer != null) {
+        if (mediaPlayer != null && !preparing) {
             mediaPlayer.seekTo(position);
         }
     }
@@ -377,36 +395,60 @@ public class PlayerManager implements MediaPlayer.OnBufferingUpdateListener, Med
     }
 
     private void initMediaPlayer() {
-        if (mediaPlayer != null) {
-            mediaPlayer.reset();
-        } else {
+        final int generation = ++loadGeneration;
+        sourceFailed = false;
+        preparing = true;
+        if (mediaPlayer != null) mediaPlayer.reset();
+        else {
             mediaPlayer = new MediaPlayer();
-
             mediaPlayer.setOnPreparedListener(this);
             mediaPlayer.setOnCompletionListener(this);
+            mediaPlayer.setOnErrorListener((mp, what, extra) -> {
+                preparing = false;
+                sourceFailed = true;
+                Toast.makeText(context, "Playback failed or the track is unavailable.", Toast.LENGTH_LONG).show();
+                setPlayerState(PlayerListener.State.PAUSED);
+                return true;
+            });
             mediaPlayer.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK);
-            mediaPlayer.setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build());
-
+            mediaPlayer.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
             notificationManager = playerService.getNotificationManager();
         }
-
         tryToGetAudioFocus();
         Music currentMusic = playerQueue.getCurrentMusic();
-        if (currentMusic != null) {
-            Uri trackUri = ContentUris.withAppendedId(
-                    android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, currentMusic.id);
+        if (currentMusic == null) { preparing = false; return; }
+        if (currentMusic.isOnline()) {
+            streamResolver.execute(() -> {
+                try {
+                    String url = OnlineMusic.resolveAudio(currentMusic.absolutePath);
+                    mainHandler.post(() -> { if (generation == loadGeneration) prepareSource(Uri.parse(url), generation); });
+                } catch (Exception error) {
+                    mainHandler.post(() -> {
+                        if (generation != loadGeneration) return;
+                        preparing = false;
+                        sourceFailed = true;
+                        Toast.makeText(context, "Online track unavailable. Try another song or check your connection.", Toast.LENGTH_LONG).show();
+                        setPlayerState(PlayerListener.State.PAUSED);
+                    });
+                }
+            });
+        } else {
+            Uri uri = ContentUris.withAppendedId(android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, currentMusic.id);
+            prepareSource(uri, generation);
+        }
+    }
 
-            try {
-                mediaPlayer.setDataSource(context, trackUri);
-                mediaPlayer.prepareAsync();
-                setPlayerState(PlayerListener.State.PLAYING);
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+    private void prepareSource(Uri uri, int generation) {
+        if (generation != loadGeneration || mediaPlayer == null) return;
+        try {
+            mediaPlayer.setDataSource(context, uri);
+            mediaPlayer.prepareAsync();
+        } catch (Exception error) {
+            preparing = false;
+            sourceFailed = true;
+            Toast.makeText(context, "Couldn't start this track.", Toast.LENGTH_LONG).show();
+            setPlayerState(PlayerListener.State.PAUSED);
         }
     }
 
