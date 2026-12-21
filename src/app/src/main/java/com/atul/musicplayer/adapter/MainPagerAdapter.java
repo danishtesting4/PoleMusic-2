@@ -10,6 +10,7 @@ import com.atul.musicplayer.fragments.AlbumsFragment;
 import com.atul.musicplayer.fragments.ArtistsFragment;
 import com.atul.musicplayer.fragments.SettingsFragment;
 import com.atul.musicplayer.fragments.DiscoverFragment;
+import com.atul.musicplayer.fragments.ListenNowFragment;
 import com.atul.musicplayer.fragments.SongsFragment;
 import com.atul.musicplayer.listener.MusicSelectListener;
 
@@ -29,6 +30,7 @@ public class MainPagerAdapter extends FragmentPagerAdapter {
     }
 
     public void setFragments() {
+        fragments.add(new ListenNowFragment());
         fragments.add(SongsFragment.newInstance(selectListener));
         fragments.add(ArtistsFragment.newInstance());
         fragments.add(AlbumsFragment.newInstance());

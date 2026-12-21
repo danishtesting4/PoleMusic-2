@@ -13,7 +13,7 @@
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">?attr/colorPrimary</item>
         <item name="backgroundTint">@color/actionSurface</item>
-        <item name="cornerRadius">10dp</item>
+        <item name="cornerRadius">24dp</item>
         <item name="iconTint">?attr/colorPrimary</item>
         <item name="iconGravity">textStart</item>
         <item name="iconSize">20dp</item>

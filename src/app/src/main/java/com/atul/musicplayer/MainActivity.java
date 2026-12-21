@@ -133,28 +133,37 @@ public class MainActivity extends AppCompatActivity
         viewPager.setOffscreenPageLimit(3);
 
         TabLayout tabs = findViewById(R.id.tabs);
-        tabs.setupWithViewPager(viewPager);
-
-        int[] labels = {R.string.tab_library, R.string.tab_artists, R.string.tab_albums, R.string.tab_search, R.string.tab_settings};
-        for (int i = 0; i < tabs.getTabCount(); i++) {
-            TabLayout.Tab tab = tabs.getTabAt(i);
-            if (tab != null) {
-                tab.setIcon(MPConstants.TAB_ICONS[i]);
-                tab.setText(labels[i]);
-            }
-        }
+        int[] icons = {R.drawable.ic_controls_play, R.drawable.ic_search, R.drawable.ic_library_music};
+        int[] labels = {R.string.tab_home, R.string.tab_search, R.string.tab_library};
+        for (int i = 0; i < labels.length; i++) tabs.addTab(tabs.newTab().setIcon(icons[i]).setText(labels[i]));
+        final boolean[] updating = {false};
         tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override public void onTabSelected(TabLayout.Tab tab) {
-                View strip = tabs.getChildAt(0);
-                if (strip instanceof ViewGroup) {
-                    ViewGroup group = (ViewGroup) strip;
-                    if (tab.getPosition() >= 0 && tab.getPosition() < group.getChildCount())
-                        Motion.pulse(group.getChildAt(tab.getPosition()));
+            private void navigate(TabLayout.Tab tab) {
+                if (updating[0]) return;
+                int[] destinations = {0, 4, 1};
+                viewPager.setCurrentItem(destinations[tab.getPosition()], true);
+            }
+            @Override public void onTabSelected(TabLayout.Tab tab) { navigate(tab); }
+            @Override public void onTabUnselected(TabLayout.Tab tab) { }
+            @Override public void onTabReselected(TabLayout.Tab tab) { navigate(tab); }
+        });
+        viewPager.addOnPageChangeListener(new ViewPager.SimpleOnPageChangeListener() {
+            @Override public void onPageSelected(int position) {
+                int section = position == 0 ? 0 : position == 4 ? 1 : 2;
+                TabLayout.Tab tab = tabs.getTabAt(section);
+                if (tab != null && !tab.isSelected()) {
+                    updating[0] = true; tab.select(); updating[0] = false;
                 }
             }
-            @Override public void onTabUnselected(TabLayout.Tab tab) { }
-            @Override public void onTabReselected(TabLayout.Tab tab) { }
         });
+    }
+
+    /** Library destinations: songs 1, artists 2, albums 3, settings 5. */
+    public void openLibrarySection(int page) {
+        if (page == 1 || page == 2 || page == 3 || page == 5) {
+            ViewPager pager = findViewById(R.id.view_pager);
+            pager.setCurrentItem(page, true);
+        }
     }
 
     public void manageStoragePermission(Activity context) {

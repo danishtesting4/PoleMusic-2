@@ -16,7 +16,7 @@
         android:clickable="true"
         android:focusable="true"
         app:cardBackgroundColor="@color/playerSurface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="22dp"
         app:cardElevation="0dp"
         app:strokeColor="@color/surfaceBorder"
         app:strokeWidth="0dp">
@@ -32,7 +32,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="50dp"
                 android:layout_height="50dp"
-                app:cardCornerRadius="7dp"
+                app:cardCornerRadius="14dp"
                 app:cardElevation="0dp">
                 <ImageView
                     android:id="@+id/albumArt"

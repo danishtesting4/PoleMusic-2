@@ -93,4 +93,26 @@
     <string name="reorder_track">Reorder track</string>
     <string name="remove_track">Remove track from queue</string>
     <string name="lyrics_heading">Lyrics</string>
+    <string name="tab_listen_now">Listen Now</string>
+    <string name="home_eyebrow">YOUR MUSIC, ALL IN ONE PLACE</string>
+    <string name="home_title">Listen Now</string>
+    <string name="home_subtitle">Find something that feels like you.</string>
+    <string name="home_discover_accessibility">Discover music. Search online music.</string>
+    <string name="home_feature_kicker">DISCOVER SOMETHING NEW</string>
+    <string name="home_feature_title">Your next favorite is waiting.</string>
+    <string name="home_feature_action">Search online music  →</string>
+    <string name="home_mood_title">Find your mood</string>
+    <string name="home_mood_subtitle">Pick a mood to search for music.</string>
+    <string name="home_saved_title">Saved for later</string>
+    <string name="home_play_saved">Play saved songs</string>
+    <string name="home_saved_empty">Save songs from online search and find them here. Streaming requires a connection.</string>
+    <string name="home_saved_more">More options for %1$s</string>
+    <string name="home_mood_accessibility">Search for %1$s music</string>
+    <plurals name="home_saved_count"><item quantity="one">%d saved song · Streaming requires a connection</item><item quantity="other">%d saved songs · Streaming requires a connection</item></plurals>
+    <string name="search_eyebrow">LOOKING FOR SOMETHING?</string>
+    <string name="search_subtitle">Search your library or discover music online.</string>
+    <string name="tab_home">Home</string>
+    <string name="open_settings">Open settings</string>
+    <string name="quick_picks">Quick picks</string>
+    <string name="quick_picks_hint">From your saved online songs</string>
 </resources>

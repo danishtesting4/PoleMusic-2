@@ -42,19 +42,20 @@
     <color name="grey_300">#AFAEAE</color>
     <color name="blue_grey_300">#90a4ae</color>
 
-    <color name="windowBackground">#FFFFFF</color>
+    <color name="windowBackground">#FFFBF9</color>
     <color name="widgetsColor">#212121</color>
     <color name="systemBarsColor">#bfbfbf</color>
 
     <!--  background colors -->
-    <color name="colorBackgroundHigh">#FFFFFF</color>
+    <color name="colorBackgroundHigh">#FFFBF9</color>
 
     <!--  text colors -->
     <color name="colorTextHigh">#212121</color>
     <color name="colorTextMed">#424242</color>
     <color name="colorTextLow">#616161</color>
 
-    <color name="playerSurface">#F2F2F5</color>
-    <color name="surfaceBorder">#E7E7EA</color>
-    <color name="actionSurface">#F2F2F5</color>
+    <color name="playerSurface">#F1EAE8</color>
+    <color name="surfaceBorder">#E9DCDA</color>
+    <color name="actionSurface">#F4EAE8</color>
+    <color name="navigationActive">#ECD6D4</color>
 </resources>

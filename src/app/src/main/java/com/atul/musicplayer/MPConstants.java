@@ -30,6 +30,7 @@ public class MPConstants {
     public static final int AUDIO_FOCUSED = 2;
 
     public static final int[] TAB_ICONS = new int[]{
+            R.drawable.ic_controls_play,
             R.drawable.ic_music_note,
             R.drawable.ic_artist,
             R.drawable.ic_library_music,

@@ -67,6 +67,9 @@ public class SongsFragment extends Fragment implements SearchView.OnQueryTextLis
 
         toolbar = view.findViewById(R.id.search_toolbar);
 
+        view.findViewById(R.id.library_artists).setOnClickListener(v -> ((MainActivity) requireActivity()).openLibrarySection(2));
+        view.findViewById(R.id.library_albums).setOnClickListener(v -> ((MainActivity) requireActivity()).openLibrarySection(3));
+        view.findViewById(R.id.library_settings).setOnClickListener(v -> ((MainActivity) requireActivity()).openLibrarySection(5));
         shuffleControl = view.findViewById(R.id.shuffle_button);
         emptyState = view.findViewById(R.id.songs_empty);
         libraryCount = view.findViewById(R.id.library_count);

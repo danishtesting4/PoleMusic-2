@@ -20,6 +20,9 @@ import androidx.appcompat.app.AppCompatDelegate;
 import com.atul.musicplayer.MPPreferences;
 import com.atul.musicplayer.R;
 import com.atul.musicplayer.helper.ThemeHelper;
+import com.atul.musicplayer.helper.SavedOnline;
+import com.atul.musicplayer.helper.Playlists;
+import android.widget.Toast;
 import com.atul.musicplayer.model.Music;
 import com.atul.musicplayer.online.OnlineMusic;
 import com.bumptech.glide.Glide;
@@ -110,7 +113,14 @@ public class OnlineActivity extends AppCompatActivity {
                 if (isArtist) { searchInput.setText(item.getName()); artists = false; updateTabs(); search(); }
                 else if (item instanceof StreamInfoItem) {
                     Music selected = OnlineMusic.toMusic((StreamInfoItem) item);
-                    new AlertDialog.Builder(this).setTitle(selected.title).setItems(new String[]{"Play now", "Add to queue"}, (d, which) -> {
+                    new AlertDialog.Builder(this).setTitle(selected.title).setItems(new String[]{"Play now", "Add to queue", SavedOnline.contains(this, selected.absolutePath) ? "Remove from saved" : "Save song", "Add to playlist"}, (d, which) -> {
+                        if (which == 3) { Playlists.addSong(this, selected); return; }
+                        if (which == 2) {
+                            boolean wasSaved = SavedOnline.contains(this, selected.absolutePath);
+                            SavedOnline.toggle(this, selected);
+                            Toast.makeText(this, wasSaved ? "Removed from saved" : "Saved for later", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
                         Intent data = new Intent();
                         ArrayList<Music> selectedTracks = new ArrayList<>();
                         if (which == 0) {

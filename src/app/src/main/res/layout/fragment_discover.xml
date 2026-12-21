@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/windowBackground"
@@ -8,17 +9,34 @@
     android:paddingEnd="20dp">
     <TextView
         android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:gravity="bottom"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.08"
+        android:text="@string/search_eyebrow"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="11sp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
         android:fontFamily="sans-serif"
+        android:letterSpacing="-0.025"
         android:text="@string/search"
         android:textColor="@color/colorTextHigh"
-        android:textSize="32sp"
+        android:textSize="34sp"
         android:textStyle="bold" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/search_subtitle"
+        android:textColor="@color/colorTextLow"
+        android:textSize="15sp" />
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="20dp"
         android:background="@drawable/search_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -29,7 +47,7 @@
             android:layout_height="20dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_search"
-            android:tint="@color/colorTextLow" />
+            app:tint="@color/colorTextLow" />
         <EditText
             android:id="@+id/discover_query"
             android:layout_width="0dp"
@@ -69,7 +87,6 @@
         android:layout_height="48dp"
         android:layout_marginTop="16dp"
         android:text="@string/discover_online"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         app:icon="@drawable/ic_search" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/discover_results"

@@ -1,4 +1,4 @@
-> **Fork notice:** The original policy below does not describe all changes in this fork. Opening lyrics sends track title, artist, album, and duration to LRCLIB. In-app online search, stream resolution, audio playback and artwork connect directly to YouTube/Google via NewPipe Extractor. Opening YouTube Music externally sends the search query to that service. Local playlists are stored on the device. See the fork README for current limitations.
+> **Fork notice:** The original policy below does not describe all changes in this fork. Opening lyrics sends track title, artist, album, and duration to LRCLIB. In-app online search, stream resolution, audio playback and artwork connect directly to YouTube/Google via NewPipe Extractor. Opening YouTube Music externally sends the search query to that service. Playlists and saved online track metadata are stored on the device; saving does not download audio. See the fork README for current limitations.
 
 # Privacy Policy
 
