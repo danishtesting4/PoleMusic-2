@@ -85,3 +85,8 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+
+# Local signing artifacts
+polemusic-release.keystore
+*.keystore
+*.jks
